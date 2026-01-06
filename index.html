@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elif’e Özel 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #ffeff2, #fbd3e9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* ❤️ KALPLER */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 77, 109, 0.7);
+            font-size: 20px;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* 🔘 BUTON */
+        #startBtn {
+            position: relative;
+            z-index: 100;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s;
+        }
+        #startBtn:hover { transform: scale(1.1); }
+
+        /* 🌸 SAHNE */
+        .scene {
+            display: none; /* Başlangıçta gizli */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 🌸 ÇİÇEK TASARIMI */
+        .flower {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 40px;
+            animation: flowerAppear 1.5s ease-out forwards;
+        }
+        @keyframes flowerAppear {
+            from { transform: scale(0) rotate(-45deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .petal {
+            position: absolute;
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(to bottom, #ff8fa3, #ff4d6d);
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            left: 45px;
+            top: 0;
+            transform-origin: bottom center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        /* Yaprakların Dizilişi */
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(60deg); }
+        .petal:nth-child(3) { transform: rotate(120deg); }
+        .petal:nth-child(4) { transform: rotate(180deg); }
+        .petal:nth-child(5) { transform: rotate(240deg); }
+        .petal:nth-child(6) { transform: rotate(300deg); }
+
+        .center {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(#fff3b0, #ffd166);
+            border-radius: 50%;
+            top: 70px;
+            left: 55px;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.8);
+        }
+
+        /* 💌 NOT */
+        .note {
+            width: 90%;
+            max-width: 320px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+            backdrop-filter: blur(5px);
+        }
+        .note.show { opacity: 1; transform: translateY(0); }
+
+        .note h1 {
+            font-family: 'Playfair Display', serif;
+            color: #c9184a;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+        .note p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<button id="startBtn">Kalbime Dokun 💖</button>
+
+<div class="scene" id="scene">
+    <div class="flower">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="note" id="note">
+        <h1>Elif’im 🌸</h1>
+        <p>
+            Gülüşün bahar gibi,<br>
+            kalbim sana her gün yeniden açıyor.<br><br>
+            Bu çiçek senin için,<br>
+            bu kalp sonsuza kadar senin… 💖
+        </p>
+    </div>
+</div>
+
+<script>
+    const btn = document.getElementById("startBtn");
+    const note = document.getElementById("note");
+    const scene = document.getElementById("scene");
+
+    function createHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (Math.random() * 20 + 15) + "px";
+        h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(h);
+        
+        setTimeout(() => h.remove(), 7000);
+    }
+
+    btn.onclick = () => {
+        btn.style.display = "none";
+        scene.style.display = "flex";
+        
+        // Notun biraz gecikmeli gelmesi
+        setTimeout(() => {
+            note.classList.add("show");
+        }, 500);
+
+        // Sürekli kalp yağmuru
+        setInterval(createHeart, 300);
+    };
+</script>
+
+</body>
+</html>
